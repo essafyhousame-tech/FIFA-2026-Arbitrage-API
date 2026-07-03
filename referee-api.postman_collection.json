@@ -1,0 +1,727 @@
+{
+	"info": {
+		"_postman_id": "893c59db-4328-4e38-8c1d-6511a2f9b8c0",
+		"name": "FIFA World Cup 2026 Referee API",
+		"description": "API for managing the referee body of the FIFA World Cup 2026. Built with Node, Express, PostgreSQL, and Sequelize.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Arbitres",
+			"item": [
+				{
+					"name": "Create Arbitre (Central)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Turpin\",\n  \"prenom\": \"Clément\",\n  \"nationalite\": \"France\",\n  \"confederation\": \"UEFA\",\n  \"categorie\": \"Central\",\n  \"experience\": 12,\n  \"statut\": \"actif\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/arbitres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Arbitre (VAR)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Gassama\",\n  \"prenom\": \"Bakary\",\n  \"nationalite\": \"Gambia\",\n  \"confederation\": \"CAF\",\n  \"categorie\": \"VAR\",\n  \"experience\": 8,\n  \"statut\": \"actif\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/arbitres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Arbitres",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Arbitres (Filter: actif)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres?statut=actif&page=1&limit=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres"
+							],
+							"query": [
+								{
+									"key": "statut",
+									"value": "actif"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Arbitres (Confederation: UEFA)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/search?confederation=UEFA",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"search"
+							],
+							"query": [
+								{
+									"key": "confederation",
+									"value": "UEFA"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Arbitre by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Arbitre",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Turpin Modified\",\n  \"experience\": 13\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Arbitre Assigned Matches",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/1/matchs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"1",
+								"matchs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Arbitre",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Matchs",
+			"item": [
+				{
+					"name": "Create Match (Mexico)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"equipeDomicile\": \"Mexico\",\n  \"equipeExterieur\": \"Argentina\",\n  \"stade\": \"Estadio Azteca\",\n  \"villeHote\": \"Mexico\",\n  \"dateMatch\": \"2026-06-15T18:00:00.000Z\",\n  \"phase\": \"Groupes\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/matchs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Match (USA)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"equipeDomicile\": \"USA\",\n  \"equipeExterieur\": \"France\",\n  \"stade\": \"MetLife Stadium\",\n  \"villeHote\": \"New York\",\n  \"dateMatch\": \"2026-07-19T20:00:00.000Z\",\n  \"phase\": \"finale\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/matchs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Matchs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Matchs (Filter: ville=Mexico)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs?ville=Mexico",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs"
+							],
+							"query": [
+								{
+									"key": "ville",
+									"value": "Mexico"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Matchs (Filter: phase=finale)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs?phase=finale",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs"
+							],
+							"query": [
+								{
+									"key": "phase",
+									"value": "finale"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Match by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Match",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"stade\": \"Estadio Azteca Renovated\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/matchs/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Match Assigned Referees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs/1/arbitres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs",
+								"1",
+								"arbitres"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Match",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/matchs/2",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"matchs",
+								"2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Affectations",
+			"item": [
+				{
+					"name": "Create Affectation",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"arbitreId\": 1,\n  \"matchId\": 1,\n  \"role\": \"central\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/affectations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Affectations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/affectations?page=1&limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Affectation by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/affectations/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Affectation",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"role\": \"assistant\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/affectations/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Affectation",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/affectations/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Stats & Bonuses",
+			"item": [
+				{
+					"name": "Get Global Stats",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/stats/total",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stats",
+								"total"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Middlewares & Error Checks",
+			"item": [
+				{
+					"name": "Error - Invalid ID Param",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/arbitres/not-an-integer",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres",
+								"not-an-integer"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Missing FK (Match ID)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"arbitreId\": 1,\n  \"matchId\": 999999,\n  \"role\": \"central\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/affectations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Validation Failure (Invalid ENUM)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"Lannoy\",\n  \"prenom\": \"Stéphane\",\n  \"nationalite\": \"France\",\n  \"confederation\": \"INVALID_CONFED\",\n  \"categorie\": \"Central\",\n  \"experience\": 5,\n  \"statut\": \"actif\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/arbitres",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"arbitres"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Error - Unique Composite Constraint Violation",
+					"description": "Attempt to create the exact same assignment (referee, match, role) twice.",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"arbitreId\": 1,\n  \"matchId\": 1,\n  \"role\": \"central\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/affectations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"affectations"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
